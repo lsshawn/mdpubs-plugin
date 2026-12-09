@@ -2,19 +2,26 @@
   "name": "mdpubs",
   "version": "1.0.0",
   "description": "Publish proposals and agreements your client signs on a phone, then read and answer their comments.",
-  "author": { "name": "mdpubs", "url": "https://mdpubs.com" },
+  "author": {
+    "name": "mdpubs",
+    "url": "https://mdpubs.com"
+  },
   "homepage": "https://mdpubs.com",
   "repository": "https://github.com/lsshawn/mdpubs-plugin",
   "license": "MIT",
   "skills": "./skills/",
   "interface": {
     "displayName": "mdpubs",
-    "shortDescription": "Documents clients sign on a phone",
+    "shortDescription": "E-sign proposals from your AI",
     "longDescription": "Write a proposal, quote or agreement as markdown and publish it with mdpubs. Your client opens the link and signs with a thumb: no account, no app. Check who has signed, and read and answer the comments clients leave on the document.",
     "developerName": "mdpubs",
     "category": "Productivity",
-    "capabilities": ["Write"],
+    "capabilities": [
+      "Write"
+    ],
     "websiteURL": "https://mdpubs.com",
-    "defaultPrompt": ["Turn this proposal into a document my client can sign"]
+    "defaultPrompt": [
+      "Turn this proposal into a document my client can sign"
+    ]
   }
 }

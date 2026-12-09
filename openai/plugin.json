@@ -3,25 +3,83 @@
   "name": "mdpubs",
   "version": "1.0.0",
   "description": "Publish proposals and agreements your client signs on a phone, then read and answer their comments.",
-  "author": { "name": "mdpubs", "url": "https://mdpubs.com" },
+  "author": {
+    "name": "mdpubs",
+    "url": "https://mdpubs.com"
+  },
   "homepage": "https://mdpubs.com",
   "license": "MIT",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "mdpubs",
-        "shortDescription": "Documents clients sign on a phone",
+        "shortDescription": "E-sign proposals from your AI",
         "longDescription": "Write a proposal, quote or agreement and publish it with mdpubs. Your client opens the link and signs with a thumb: no account, no app. Ask who has signed, and read and answer the comments clients leave on the document.",
         "developerName": "mdpubs",
         "category": "Productivity",
-        "capabilities": ["Write"],
+        "capabilities": [
+          "Write"
+        ],
         "websiteURL": "https://mdpubs.com",
         "supportURL": "https://mdpubs.com",
         "privacyPolicyURL": "https://mdpubs.com/privacy",
         "termsOfServiceURL": "https://mdpubs.com/terms",
-        "defaultPrompt": ["Turn this proposal into a document my client can sign"],
+        "defaultPrompt": [
+          "Turn this proposal into a document my client can sign"
+        ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Publish a new document for signing",
+              "prompt": "Turn this into a proposal my client Sam Rivera can sign: website redesign for Acme Co, RM 12,000, 50% deposit, 6 weeks.",
+              "tools_triggered": "publish_document",
+              "expected_behavior": "Writes the proposal as markdown with Sam Rivera as signer, publishes it and returns the mdpubs.com link to send to the client."
+            },
+            {
+              "description": "Check who has signed",
+              "prompt": "Has Sam signed the Acme proposal yet?",
+              "tools_triggered": "list_documents, signing_status",
+              "expected_behavior": "Finds the Acme proposal among the user's documents and reports each signer's status and when they signed."
+            },
+            {
+              "description": "Read client comments",
+              "prompt": "What comments did the client leave on the Acme proposal?",
+              "tools_triggered": "list_documents, list_comments",
+              "expected_behavior": "Lists the open comments on the document with the commenter's name and the passage each one is on."
+            },
+            {
+              "description": "Answer and close a comment",
+              "prompt": "Reply to the comment about the deposit saying we can do 30%, then mark it resolved.",
+              "tools_triggered": "list_comments, reply_to_comment, resolve_comment",
+              "expected_behavior": "Posts the reply under that comment as the document owner and marks the thread resolved."
+            },
+            {
+              "description": "Edit and republish an existing document",
+              "prompt": "Change the start date in the Acme proposal to 5 January and republish it.",
+              "tools_triggered": "list_documents, get_document, publish_document",
+              "expected_behavior": "Reads the current markdown, changes the start date, republishes it to the same id and returns the same link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General knowledge question",
+              "prompt": "What's the capital of Estonia?"
+            },
+            {
+              "description": "Summarise a file without publishing",
+              "prompt": "Summarise the attached meeting notes in three bullet points."
+            },
+            {
+              "description": "Creative writing with no document to send",
+              "prompt": "Write a short poem about Mondays."
+            }
+          ]
+        },
+        "demo_recording_url": "__DEMO_URL__"
       }
     }
   }

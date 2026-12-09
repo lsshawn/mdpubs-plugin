@@ -54,4 +54,4 @@ tag a GitHub release with the same version.
 
 `openai/` is the ChatGPT directory package (the remote MCP server at
 https://mdpubs.com/mcp, OAuth with dynamic client registration). Build the ZIP
-with `openai/build-zip.sh` and upload it at https://platform.openai.com/plugins.
+with `openai/build-zip.sh <demo video URL>` and upload it at https://platform.openai.com/plugins.

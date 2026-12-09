@@ -7,7 +7,7 @@ as you. Everything they ask for is below.
 
 - Name: mdpubs
 - Developer: Cupbots OÜ
-- Short description (30 chars max): Documents clients sign on a phone
+- Short description (30 chars max): E-sign proposals from your AI
 - Description: Write a proposal, quote or agreement and publish it with mdpubs. Your client opens the link and signs with a thumb: no account, no app. Ask who has signed, and read and answer the comments clients leave on the document.
 - Category: Productivity
 - Website: https://mdpubs.com
@@ -33,7 +33,7 @@ Check first: `claude plugin validate plugins/mdpubs --profile directory`.
 ChatGPT can't run the CLI, so this package is the MCP server at
 https://mdpubs.com/mcp (OAuth with dynamic client registration).
 
-1. `openai/build-zip.sh`, then upload `mdpubs-openai.zip` at
+1. `openai/build-zip.sh <demo video URL>`, then upload `mdpubs-openai.zip` at
    https://platform.openai.com/plugins (Upload new or existing plugin).
 2. Domain check: copy the token the portal gives you, then from mdpubs-ui run
    `npx wrangler secret put OPENAI_APPS_CHALLENGE` and paste it. mdpubs.com
@@ -41,8 +41,12 @@ https://mdpubs.com/mcp (OAuth with dynamic client registration).
 3. Reviewer account: the reviewer signs in with Google at https://mdpubs.com,
    so no password or MFA is involved. Publishing needs an active plan: give
    that account a free plan before you submit.
-4. Demo video URL: a screen recording of ChatGPT publishing a document and the
-   client signing on a phone.
+4. Demo video: a screen recording of ChatGPT publishing a document and the
+   client signing on a phone. Its URL goes into the ZIP (step 1).
+5. Reviewer sign-in details go in the dashboard: Metadata & Skills, Review
+   information, Review details, then Save details. The ZIP can't carry them.
+
+The test cases below are already in `openai/plugin.json`.
 
 Test cases (prompts, and what should happen):
 
