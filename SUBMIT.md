@@ -41,8 +41,9 @@ https://mdpubs.com/mcp (OAuth with dynamic client registration).
 3. Reviewer account: the reviewer signs in with Google at https://mdpubs.com,
    so no password or MFA is involved. Publishing needs an active plan: give
    that account a free plan before you submit.
-4. Demo video: a screen recording of ChatGPT publishing a document and the
-   client signing on a phone. Its URL goes into the ZIP (step 1).
+4. Demo video: https://img.mdpubs.com/demo/mdpubs-mcp-demo.mp4 (already in
+   the ZIP). Re-record with `node openai/record-demo.mjs`, which drives the live
+   MCP server and the client's browser.
 5. Reviewer sign-in details go in the dashboard: Metadata & Skills, Review
    information, Review details, then Save details. The ZIP can't carry them.
 
