@@ -1,0 +1,12 @@
+{
+  "name": "mdpubs",
+  "interface": { "displayName": "mdpubs" },
+  "plugins": [
+    {
+      "name": "mdpubs",
+      "source": { "source": "local", "path": "./plugins/mdpubs" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

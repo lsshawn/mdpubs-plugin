@@ -1,0 +1,14 @@
+{
+  "name": "mdpubs",
+  "owner": { "name": "mdpubs", "url": "https://mdpubs.com" },
+  "metadata": { "description": "The mdpubs plugin for Claude Code." },
+  "plugins": [
+    {
+      "name": "mdpubs",
+      "source": "./plugins/mdpubs",
+      "description": "Publish proposals and agreements your client signs on a phone, then read and answer their comments.",
+      "category": "productivity",
+      "homepage": "https://mdpubs.com"
+    }
+  ]
+}

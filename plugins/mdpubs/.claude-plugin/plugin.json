@@ -1,0 +1,9 @@
+{
+  "name": "mdpubs",
+  "description": "Publish proposals and agreements your client signs on a phone, then read and answer their comments.",
+  "author": { "name": "mdpubs", "url": "https://mdpubs.com" },
+  "homepage": "https://mdpubs.com",
+  "repository": "https://github.com/lsshawn/mdpubs-plugin",
+  "license": "MIT",
+  "keywords": ["e-signature", "proposal", "contract", "markdown", "comments"]
+}

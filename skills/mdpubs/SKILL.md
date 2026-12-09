@@ -1,0 +1,158 @@
+---
+name: mdpubs
+description: Publish a proposal, contract, quote or agreement as a web page the client signs on their phone. Use when the user asks to make a document signable, send something to sign, get a signature, or publish with mdpubs, and to check who has signed.
+---
+
+# mdpubs: documents your client signs on a phone
+
+You write the document as markdown, publish it with the `mdpubs` CLI, and give
+the user the link to send. The client opens the link, taps the signature box and
+signs with a thumb. No account, no app.
+
+If `mdpubs` is not installed (not on the PATH and not at `~/.local/bin/mdpubs`),
+install it and log in:
+
+```sh
+curl -fsSL "https://mdpubs.com/install?via=plugin" | sh
+```
+
+## 1. Write the document
+
+Save it as a `.md` file in the current directory, e.g. `acme-proposal.md`.
+
+```markdown
+---
+title: Website redesign for Acme Co
+mdpubs-signers:
+  - Sam Rivera
+mdpubs-signers-open:
+  - Acme Co
+mdpubs-sign-order: parallel
+mdpubs-sign: true
+---
+
+Acme Co engages Rivera Studio to redesign its website.
+
+## Scope
+
+...
+
+## Price
+
+| Item   | Amount |
+| ------ | ------ |
+| Design | $4,200 |
+| Build  | $6,800 |
+
+## Sign-off
+
+**For Rivera Studio**
+
+<!-- mdpubs-sign-here: Sam Rivera -->
+
+**For Acme Co**
+
+<!-- mdpubs-sign-here: Acme Co -->
+```
+
+Rules:
+
+- `title:` lives in the frontmatter. Do not repeat it as a `# H1` in the body;
+  use `##` for sections.
+- `mdpubs-sign: true` makes it signable.
+- `mdpubs-signers:` are people whose name is known and fixed, usually the user.
+  `mdpubs-signers-open:` are slots where whoever signs types their own name and
+  email, usually the client. Ask the user for names if you don't have them.
+- Put one `<!-- mdpubs-sign-here: NAME -->` where each signature goes. `NAME`
+  must match an entry in one of the two signer lists exactly.
+- `mdpubs-sign-order: parallel` lets signers sign in any order. Leave it out
+  and they must sign top to bottom.
+- Optional: `mdpubs-signer-fields:` with entries like `Title?` collects extra
+  fields at signing (`?` = optional). Name, email and date are always collected.
+- Optional: `mdpubs-is-private: true` hides it from the user's public profile.
+  Anyone with the link can still open and sign it.
+- Optional: `mdpubs-comments: public` lets anyone with the link comment in the
+  margin (click a line or select text; guests give a name). Use it when the
+  user wants feedback on a draft. `mdpubs-comments: true` limits it to
+  signed-in mdpubs users. `mdpubs-comments-email: required` or `off` changes
+  the guest email field (default `optional`). Comments survive later edits to
+  the document and never change its text.
+- Optional: `mdpubs-history: public` gives every reader a clock button that
+  shows what changed between versions, paragraph by paragraph. Without it only
+  the owner sees it. Leave it out if earlier wording (an old price) should not
+  be shown to the client.
+- Optional: `mdpubs-live: true` shows readers who else is on the page and
+  where, makes comments appear without a reload, and refreshes the page when
+  the author saves. Off by default. Use it when several people review a doc
+  together.
+- Quote any frontmatter value that contains `: `.
+- End the frontmatter with a one-line key such as `mdpubs-sign: true`, never
+  with a list. A list that is the last key is ignored.
+- Write for a phone: short paragraphs, small tables.
+
+## 2. Publish
+
+```sh
+mdpubs publish acme-proposal.md
+```
+
+It prints `Published: <link>`. Give the user that link to send to the client.
+
+The first publish adds an `mdpubs: <id>` line to the frontmatter. Keep it: the
+next `mdpubs publish` of the same file updates that document instead of making
+a new one. Never invent or change that id.
+
+Once anyone signs, the document locks and edits are rejected. Get the wording
+right before the user sends the link.
+
+If `mdpubs` is not on the PATH, it is at `~/.local/bin/mdpubs`.
+
+## 3. Check signatures
+
+```sh
+mdpubs status acme-proposal.md
+```
+
+Prints JSON with each signer's `signed` and `signedAt`, and `complete` once
+everyone has signed.
+
+## 4. Read and answer comments
+
+```sh
+mdpubs comments acme-proposal.md
+```
+
+Prints JSON: each comment's `id`, `body`, `authorName`, `quote` (the text it
+sits on), `parentId` for replies, and `resolvedAt` once it's dealt with. Skip
+resolved ones unless the user asks.
+
+When the user asks you to work through the feedback: change the markdown for
+each open comment, `mdpubs publish` the file, then answer and close it.
+
+```sh
+mdpubs reply acme-proposal.md <comment-id> "Changed the deposit to 30%."
+mdpubs resolve acme-proposal.md <comment-id>
+```
+
+Write replies as the user, short and plain. `--reopen` on `resolve` undoes it.
+Comments must be turned on for the document (`mdpubs-comments` above).
+
+To get comments pushed to a server instead, a company owner adds a webhook
+under the company's settings at `https://mdpubs.com/orgs`.
+
+## Keep it current
+
+`mdpubs update` fetches the latest CLI and this skill. Run it when a command
+here is missing from `mdpubs` or the user asks for something this skill
+doesn't cover.
+
+## Errors
+
+- "not logged in" or "revoked": run `mdpubs login`, show the user the link it
+  prints, wait for them to say they clicked Allow, then run `mdpubs login`
+  again.
+- "subscription is not active": tell the user to renew at
+  `https://mdpubs.com/account`.
+
+Never read, print or copy anything in `~/.config/mdpubs`. It holds the user's
+access token.
