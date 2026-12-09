@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mdpubs",
+  "version": "1.0.0",
+  "description": "Publish proposals and agreements your client signs on a phone, then read and answer their comments.",
+  "author": { "name": "mdpubs", "url": "https://mdpubs.com" },
+  "homepage": "https://mdpubs.com",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "mdpubs",
+        "shortDescription": "Documents clients sign on a phone",
+        "longDescription": "Write a proposal, quote or agreement and publish it with mdpubs. Your client opens the link and signs with a thumb: no account, no app. Ask who has signed, and read and answer the comments clients leave on the document.",
+        "developerName": "mdpubs",
+        "category": "Productivity",
+        "capabilities": ["Write"],
+        "websiteURL": "https://mdpubs.com",
+        "supportURL": "https://mdpubs.com",
+        "privacyPolicyURL": "https://mdpubs.com/privacy",
+        "termsOfServiceURL": "https://mdpubs.com/terms",
+        "defaultPrompt": ["Turn this proposal into a document my client can sign"],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}

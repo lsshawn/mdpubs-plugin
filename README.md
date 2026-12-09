@@ -23,7 +23,11 @@ Or update by hand with `/plugin marketplace update mdpubs`.
 codex plugin marketplace add lsshawn/mdpubs-plugin
 ```
 
-Then install **mdpubs** from `/plugins`. Update with `codex plugin marketplace upgrade`.
+```
+codex plugin add mdpubs@mdpubs
+```
+
+Update with `codex plugin marketplace upgrade`.
 
 ## Gemini CLI
 
@@ -43,5 +47,11 @@ keeps both current.
 ## Maintainers
 
 The skill lives in mdpubs (`src/lib/install/SKILL.md`). After it changes there
-and deploys, run `scripts/sync-skill.sh`, commit, and for Gemini bump
-`gemini-extension.json` and tag a release.
+and deploys, run `scripts/sync-skill.sh` and commit. Claude Code follows
+commits. Codex and Gemini follow the version: bump it in
+`plugins/mdpubs/.codex-plugin/plugin.json` and `gemini-extension.json`, then
+tag a GitHub release with the same version.
+
+`openai/` is the ChatGPT directory package (the remote MCP server at
+https://mdpubs.com/mcp, OAuth with dynamic client registration). Build the ZIP
+with `openai/build-zip.sh` and upload it at https://platform.openai.com/plugins.

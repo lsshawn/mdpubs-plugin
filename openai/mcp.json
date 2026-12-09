@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "mdpubs": {
+      "type": "streamable-http",
+      "url": "https://mdpubs.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mdpubs.com/oauth/authorize",
+            "tokenUrl": "https://mdpubs.com/oauth/token",
+            "registrationUrl": "https://mdpubs.com/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}
