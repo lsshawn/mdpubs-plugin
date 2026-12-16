@@ -17,6 +17,10 @@ it installs on first use (you log in once in your browser).
 To get updates as they ship: `/plugin`, Marketplaces, mdpubs, enable auto-update.
 Or update by hand with `/plugin marketplace update mdpubs`.
 
+When mdpubs has news you haven't seen, a new session opens with one line saying
+so (checked at most once a day, silent otherwise). Ask Claude what's new to
+read it; `mdpubs whatsnew` in a terminal does the same.
+
 ## Codex
 
 ```
