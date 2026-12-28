@@ -171,10 +171,15 @@ names and keep the CSS in one company stylesheet.
   that isn't a file on mdpubs.
 - Start every class with a short prefix (`acme-card`, not `card`). Plain names
   like `card`, `hero`, `table` and `progress` also belong to mdpubs' own styles.
-- Fonts: `mdpubs fonts SLUG --add brand.woff2` uploads a font (WOFF2, up to
-  1 MB) and prints the `@font-face` rule to paste into the stylesheet.
-  `mdpubs fonts SLUG` lists them. The PDF uses them too. Without an uploaded
-  font, the PDF falls back to Liberation.
+- Fonts, the easy way: `mdpubs fonts SLUG --google "Inter"` adds any Google
+  font to the company (or Company > Fonts in the app). Then a document picks it
+  in its frontmatter with `mdpubs-fonts: Inter`, or
+  `mdpubs-fonts: { body: Inter, headings: Playfair Display }`. No CSS needed,
+  and the PDF uses it too. A stylesheet can still override it.
+- Fonts in a stylesheet: `mdpubs fonts SLUG --add brand.woff2` uploads a font
+  (WOFF2, up to 1 MB) and prints the `@font-face` rule to paste into the
+  stylesheet. `mdpubs fonts SLUG` lists every font. Without a company font,
+  the PDF falls back to Liberation.
 - `mdpubs-raw: true` turns off mdpubs' own styling of headings, tables, images
   and margins, so the document looks the way your CSS says. Add a phone
   layout with `@media (max-width: 700px)`; nothing does it for you.
